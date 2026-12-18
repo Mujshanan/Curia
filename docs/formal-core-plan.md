@@ -43,6 +43,5 @@ parser preserved duplicate keys, that the original bytes were canonical, that
 the input was bounded before allocation, or that receipt/signature checks were
 performed correctly.
 
-No COMMIT decision may rely on this scaffold. A Lean build is verified for
-commit `077b1c3`; the later derivability-relation addition is awaiting its own
-CI run. No general resolution soundness theorem is claimed.
+No COMMIT decision may rely on this scaffold. Lean builds are verified for the expanded regression suite at `077b1c3`
+and for the `Derives` relation at `282a465`. No general resolution soundness theorem is claimed.
