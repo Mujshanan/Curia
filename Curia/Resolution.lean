@@ -272,13 +272,14 @@ def unreachableNodeExample : Certificate where
   variables := 1
   clauses := [
     [{ variable := 0, positive := true }],
-    [{ variable := 0, positive := false }]
+    [{ variable := 0, positive := false }],
+    []
   ]
   nodes := [
     .input 0,
     .input 1,
     .resolve 0 1 0,
-    .input 0
+    .input 2
   ]
   root := 3
 
