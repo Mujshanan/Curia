@@ -35,8 +35,8 @@ Energy Court decisions are **COMMIT**, **ABSTAIN**, and **OVERBUDGET**. They are
 - [Threat model](docs/threat-model.md)
 - [Verification contract](docs/verification-contract.md)
 - [Resolution-DAG v1 canonical wire contract](docs/resolution-dag-v1.md)
+- [Resolution-DAG v1 JSON Schema](schemas/resolution-dag-v1.schema.json)
 - [Project state](state.md)
-- [Valid fixture](fixtures/resolution_dag/valid_unit_conflict.json)
-- [Forward-reference negative fixture](fixtures/resolution_dag/invalid_forward_dependency.json)
+- [Fixture directory](fixtures/resolution_dag/)
 
 These documents are drafts, not implemented guarantees. No parser, checker, receipt integration, Lean soundness theorem, or CI assurance is claimed complete yet.
