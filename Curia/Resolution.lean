@@ -116,6 +116,34 @@ def resolveClause? (pivot : Nat) (left right : Clause) : Option Clause := do
   else
     none
 
+/-! ## Explicit certificate derivability
+
+The relation below records proof provenance relative to the input CNF.
+Its resolution constructor is tied to the executable v1 inference function,
+so a derivation step cannot silently use a different pivot convention or
+resolvent implementation. This is a provenance relation, not yet the
+semantic theorem that every such derivation preserves truth.
+-/
+
+/-- Clauses derivable from the input CNF by input leaves and v1 resolution. -/
+inductive Derives (base : CNF) : Clause → Prop where
+  | input {index : Nat} {clause : Clause} :
+      base[index]? = some clause → Derives base clause
+  | resolve {left right result : Clause} {pivot : Nat} :
+      Derives base left →
+      Derives base right →
+      resolveClause? pivot left right = some result →
+      Derives base result
+
+/-- A checked v1 resolution step preserves derivation provenance. -/
+theorem resolutionStepPreservesDerivability
+    {base : CNF} {left right result : Clause} {pivot : Nat}
+    (hleft : Derives base left)
+    (hright : Derives base right)
+    (hstep : resolveClause? pivot left right = some result) :
+    Derives base result :=
+  Derives.resolve hleft hright hstep
+
 /-- Evaluate nodes in order; a resolution node can only read prior results. -/
 def evaluateNodes (cert : Certificate) : Option (List Clause) :=
   cert.nodes.foldlM (fun evaluated node =>
