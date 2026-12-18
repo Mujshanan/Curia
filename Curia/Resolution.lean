@@ -1,11 +1,11 @@
 /-!
 # Curia Resolution-DAG Core
 
-This module begins the formal model for Resolution-DAG v1.
+This module formalizes the decoded mathematical layer of Resolution-DAG v1.
 
-Trust boundary: these are decoded mathematical data structures. This module
-does not parse JSON, establish JCS canonicality, authenticate receipts, or
-enforce runtime resource limits. Those remain separate admission obligations.
+Trust boundary: values here are already-decoded. This module does not parse
+JSON, establish JCS canonicality, authenticate receipts, or enforce raw-byte
+and runtime resource limits. Those remain separate admission obligations.
 -/
 
 namespace Curia.Resolution
@@ -68,13 +68,123 @@ def pivotInRange (variables : Nat) : Node → Prop
   | .input _ => True
   | .resolve _ _ pivot => pivot < variables
 
-/--
-A first structural predicate over decoded data.
+/-- Insert a literal into a strictly sorted list, collapsing duplicates. -/
+def insertCanonical (lit : Literal) : Clause → Clause
+  | [] => [lit]
+  | head :: tail =>
+      if lit = head then
+        head :: tail
+      else if lit.wireValue < head.wireValue then
+        lit :: head :: tail
+      else
+        head :: insertCanonical lit tail
 
-This intentionally does not yet claim complete v1 validity: exact pivot
-polarity, resolvent equality, derived-tautology rejection, root emptiness,
-reachability, raw-byte parsing, canonical JSON, and resource admission are
-subsequent obligations.
+/-- Canonical set union of two clauses under signed wire-literal ordering. -/
+def canonicalUnion (left right : Clause) : Clause :=
+  right.foldl (fun acc lit => insertCanonical lit acc) left
+
+/-- Remove both polarities of the selected pivot variable. -/
+def withoutPivot (pivot : Nat) (clause : Clause) : Clause :=
+  clause.filter (fun lit => lit.variable != pivot)
+
+/-- A clause contains both polarities of at least one variable. -/
+def tautological (clause : Clause) : Bool :=
+  clause.any (fun lit =>
+    clause.contains { variable := lit.variable, positive := !lit.positive })
+
+/--
+Compute the v1 resolvent. Exactly one parent orientation must hold:
+left-positive/right-negative or left-negative/right-positive. Each parent
+must contain only one polarity of the pivot. The result is canonical and
+tautological resolvents are rejected.
+-/
+def resolveClause? (pivot : Nat) (left right : Clause) : Option Clause := do
+  let positive : Literal := { variable := pivot, positive := true }
+  let negative : Literal := { variable := pivot, positive := false }
+  let leftPos := left.contains positive
+  let leftNeg := left.contains negative
+  let rightPos := right.contains positive
+  let rightNeg := right.contains negative
+  let orientationA := leftPos && !leftNeg && rightNeg && !rightPos
+  let orientationB := leftNeg && !leftPos && rightPos && !rightNeg
+  if orientationA || orientationB then
+    let result := canonicalUnion (withoutPivot pivot left) (withoutPivot pivot right)
+    if tautological result then
+      none
+    else
+      some result
+  else
+    none
+
+/-- Evaluate nodes in order; a resolution node can only read prior results. -/
+def evaluateNodes (cert : Certificate) : Option (List Clause) :=
+  cert.nodes.foldlM (fun evaluated node =>
+    match node with
+    | .input clauseIndex =>
+        cert.clauses[clauseIndex]?
+    | .resolve left right pivot => do
+        let leftClause ← evaluated[left]?
+        let rightClause ← evaluated[right]?
+        if pivot < cert.variables then
+          resolveClause? pivot leftClause rightClause
+        else
+          none
+  ) []
+
+/-- Backward dependency closure, bounded by an explicit recursion fuel. -/
+def dependencyClosureFuel (nodes : List Node) : Nat → List Nat → List Nat → List Nat
+  | 0, _, seen => seen
+  | fuel + 1, [], seen => seen
+  | fuel + 1, index :: pending, seen =>
+      if seen.contains index then
+        dependencyClosureFuel nodes fuel pending seen
+      else
+        let seen' := index :: seen
+        let pending' :=
+          match nodes[index]? with
+          | some (.resolve left right _) => left :: right :: pending
+          | some (.input _) => pending
+          | none => pending
+        dependencyClosureFuel nodes fuel pending' seen'
+
+/-- All node indices are in the root's backward dependency closure. -/
+def allNodesReachable (cert : Certificate) : Bool :=
+  let seen := dependencyClosureFuel cert.nodes (cert.nodes.length + 1)
+    [cert.root] []
+  (List.range cert.nodes.length).all seen.contains
+
+/-- Complete semantic check over already-decoded certificate data. -/
+def checkDecoded (cert : Certificate) : Bool :=
+  if cert.variables > 1_000_000 then
+    false
+  else if cert.nodes.isEmpty then
+    false
+  else if cert.root != cert.nodes.length - 1 then
+    false
+  else
+    let inputValid := cert.clauses.all (fun clause =>
+      clause.all (fun lit => lit.variable < cert.variables) &&
+      clause.Pairwise (fun left right => left.wireValue < right.wireValue))
+    let structuralValid := cert.nodes.zipIdx.all (fun pair =>
+      let node := pair.1
+      let index := pair.2
+      match node with
+      | .input clauseIndex => clauseIndex < cert.clauses.length
+      | .resolve left right pivot =>
+          left < index && right < index && pivot < cert.variables)
+    if !inputValid || !structuralValid || !allNodesReachable cert then
+      false
+    else
+      match evaluateNodes cert with
+      | none => false
+      | some evaluated =>
+          match evaluated[cert.root]? with
+          | some rootClause => rootClause.isEmpty
+          | none => false
+
+/--
+A first structural predicate over decoded data. Kept as a proposition for
+specification-level use; checkDecoded is the executable semantic path.
 -/
 def decodedShapeValid (cert : Certificate) : Prop :=
   cert.variables ≤ 1_000_000 ∧
