@@ -11,9 +11,13 @@ Milestone: CURIA-001 — Trusted Resolution-DAG Court
 - [x] CURIA-001 threat model drafted.
 - [x] CURIA-001 verification contract drafted.
 - [x] Resolution-DAG v1 canonical wire contract drafted.
-- [x] RMC-PRA-004 valid and forward-reference fixtures imported.
+- [x] Curia-owned JSON Schema added.
+- [x] Two RMC-PRA-004 compatibility fixtures imported.
+- [x] Five additional structural negative fixtures added.
 - [ ] Wire contract reviewed and formally frozen.
-- [ ] Full adversarial fixture suite added.
+- [ ] Duplicate-key and noncanonical-byte raw fixtures added.
+- [ ] Missing-pivot and tautological-derived-clause fixtures added.
+- [ ] Resource-boundary fixture suite added.
 - [ ] Raw-byte-bounded parser implemented.
 - [ ] Independent canonical admission and cost accounting implemented.
 - [ ] Receipt binding/authentication profile specified and implemented.
@@ -46,18 +50,26 @@ At the start of this milestone, main contained only README.md and one initial co
 6. Every committed decision binds exact artifact and implementation versions.
 7. Cryptographic security assumptions are stated, not claimed as Lean theorems.
 
-## Progress accounting
+## Estimated progress
 
-Percentages below are estimates of milestone scope, not measured runtime or test completion. Specification work must not be mistaken for implementation.
+These are adjustable planning estimates, not measured test results or implementation completion.
 
-- Wire-format specification: drafted; pending review/freeze.
-- Shared fixtures: two imported; broader adversarial suite pending.
-- Parser/checker/proofs: not started.
-- Energy Court runtime integration: not started.
+| Workstream | Estimate | Evidence |
+|---|---:|---|
+| Architecture and threat model | 100% | Drafts committed |
+| Verification contract | 85% | Draft aligned to wire spec; review pending |
+| Resolution-DAG v1 format | 75% | Canonical contract and schema drafted; freeze pending |
+| Shared fixtures | 55% | Seven fixtures present; more adversarial cases needed |
+| Parser and admission | 0% | Not implemented |
+| Energy Court runtime | 0% | Not implemented |
+| Lean checker and soundness | 0% | Not implemented |
+| CI and cross-language verification | 0% | Not implemented |
+
+**Overall CURIA-001 implementation estimate: 18%.** This is a planning estimate reflecting specification and fixture preparation; no executable trusted path exists yet.
 
 ## Next actions
 
 1. Review and freeze Resolution-DAG v1.
-2. Add adversarial fixtures for canonicalization, inference, reachability, and resource boundaries.
+2. Add raw-byte, canonicalization, and semantic adversarial fixtures.
 3. Implement raw-byte-bounded parsing and admission before the checker.
 4. Formalize and prove resolution soundness.
