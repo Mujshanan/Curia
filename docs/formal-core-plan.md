@@ -24,14 +24,14 @@ only when a concrete theorem or library need justifies pinning it.
   backward parent references, input-clause references, and pivot range;
 - an explicitly partial decoded-shape predicate.
 
-The initial partial predicate remains available for specification-level use. The module now also contains an executable decoded-data path: canonical set union, pivot orientation checks, tautological-resolvent rejection, topological node evaluation, backward dependency closure, root-final/empty-root checks, and two small regression theorems (unit-conflict accepted; same-polarity pivot parents rejected). These are authored Lean declarations, not yet confirmed by a Lean build.
+The partial predicate remains available for specification-level use. The executable decoded-data path includes canonical set union, pivot orientation checks, tautological-resolvent rejection, topological node evaluation, backward dependency closure, and root-final/empty-root checks. Regression theorems cover unit conflict, missing pivot, reverse orientation, duplicate collapse, tautological resolvent rejection, nonempty root, and unreachable nodes. The expanded regression suite compiled successfully under Lean 4.37.0 at commit `077b1c3`. An explicit `Derives` relation now records input leaves and resolution steps using the exact executable `resolveClause?` function. Its generic provenance-closure lemma has been added; the full semantic soundness theorem is still open.
 
 ## Required proof sequence
 
-1. **Review and compile:** verify the decoded evaluator against Lean 4.37.0 and the wire contract; add adversarial examples for both pivot orientations, duplicate collapse, and tautological resolvents.
-2. **Soundness:** define the derivability relation and prove by induction over the ordered node list that every evaluated node denotes a clause derivable from the embedded input CNF. Conclude that an accepted empty root makes the CNF unsatisfiable.
-3. **Resource accounting:** prove or establish explicit bounds for evaluator operations; the current fuel-bounded closure traversal is not a complete deployment resource policy.
-5. **Admission separation:** specify a raw-byte parser boundary, duplicate-key
+1. **Evaluator verification:** expanded regression suite compiles under Lean 4.37.0; continue checking the decoded evaluator against the wire contract.
+2. **Derivation provenance:** `Derives` now captures input leaves and exact v1 resolution steps. Prove by induction over the ordered node list that every evaluated node has a derivation from the embedded CNF.
+3. **Semantic soundness:** prove each resolution step preserves satisfiability/entailment, then conclude that an accepted empty root makes the input CNF unsatisfiable. The current provenance relation alone does not establish this.
+4. **Resource accounting:** specify a raw-byte parser boundary, duplicate-key
    rejection, exact JCS-byte equality, and independently computed multidimensional
    resource accounting. Lean's decoded model does not prove those properties.
 6. **Runtime correspondence:** connect the executable checker to the formal
@@ -44,5 +44,6 @@ parser preserved duplicate keys, that the original bytes were canonical, that
 the input was bounded before allocation, or that receipt/signature checks were
 performed correctly.
 
-No COMMIT decision may rely on this scaffold. No soundness theorem or build
-success is claimed by this commit.
+No COMMIT decision may rely on this scaffold. A Lean build is verified for
+commit `077b1c3`; the later derivability-relation addition is awaiting its own
+CI run. No general resolution soundness theorem is claimed.
