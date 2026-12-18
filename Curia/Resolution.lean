@@ -316,4 +316,45 @@ theorem unreachableNodeRejected :
     checkDecoded unreachableNodeExample = false := by
   decide
 
+
+/-! ## Semantic interpretation
+
+This layer gives clauses a direct propositional meaning. It is intentionally
+separate from the decoded evaluator: the next proof obligation is to connect
+each executable resolution step to preservation of this meaning.
+-/
+
+/-- A Boolean valuation of the zero-based variable universe. -/
+abbrev Valuation := Nat → Bool
+
+/-- The truth value of a literal under a valuation. -/
+def Literal.eval (valuation : Valuation) (lit : Literal) : Bool :=
+  if lit.positive then valuation lit.variable else !(valuation lit.variable)
+
+/-- A clause is satisfied when at least one of its literals is true. -/
+def Clause.eval (valuation : Valuation) (clause : Clause) : Bool :=
+  clause.any (Literal.eval valuation)
+
+/-- A CNF is satisfied when every input clause is satisfied. -/
+def CNF.eval (valuation : Valuation) (base : CNF) : Bool :=
+  base.all (Clause.eval valuation)
+
+/-- The empty clause is false under every valuation. -/
+theorem emptyClauseFalse (valuation : Valuation) :
+    Clause.eval valuation [] = false := by
+  rfl
+
+/-- The unit-conflict fixture has an explicit derivation of the empty clause. -/
+theorem unitConflictExampleDerivesEmpty :
+    Derives unitConflictExample.clauses [] := by
+  have hpos :
+      Derives unitConflictExample.clauses
+        [{ variable := 0, positive := true }] :=
+    Derives.input (by decide)
+  have hneg :
+      Derives unitConflictExample.clauses
+        [{ variable := 0, positive := false }] :=
+    Derives.input (by decide)
+  exact Derives.resolve hpos hneg (by decide)
+
 end Curia.Resolution
