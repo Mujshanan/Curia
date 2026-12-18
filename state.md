@@ -24,8 +24,9 @@ Active work: CURIA-002 — Bounded Admission Core
 - [ ] Resource-boundary fixture suite added.
 - [ ] Raw-byte-bounded parser implemented.
 - [ ] Independent canonical admission and cost accounting implemented.
-- [ ] Exact resolution inference and DAG evaluator implemented.
-- [ ] Root reachability and empty-root validation implemented.
+- [x] Decoded resolution inference and topological evaluator scaffold implemented.
+- [x] Decoded root reachability and empty-root checks implemented.
+- [x] Positive unit-conflict and negative missing-pivot Lean regression examples added.
 - [ ] Resolution soundness theorem proved.
 - [ ] Receipt binding/authentication profile specified and implemented.
 - [ ] Energy Court decision record implemented.
@@ -36,7 +37,7 @@ Active work: CURIA-002 — Bounded Admission Core
 
 The initial main branch contained only README.md and one initial commit. CURIA-001 added specifications and fixtures. CURIA-002 has now added a Lean project scaffold and formal data model on this feature branch.
 
-No Lean build or theorem-checking result has yet been observed. The Lean source is an implementation scaffold, not an accepted checker.
+No Lean build or theorem-checking result has yet been observed. The decoded evaluator is a first executable semantic implementation, but its Lean compilation, resource bounds, and soundness theorem remain unverified. It is not yet an accepted trusted checker.
 
 ## Architecture
 
@@ -67,14 +68,14 @@ These are adjustable planning estimates, not measured test results or implementa
 | Verification contract | 85% | Draft aligned to wire spec; review pending |
 | Resolution-DAG v1 format | 75% | Canonical contract and schema drafted; freeze pending |
 | Shared fixtures | 55% | Seven fixtures present; more adversarial cases needed |
-| Lean project and decoded model | 10% | Project scaffold and partial predicates committed; build not yet verified |
+| Lean project and decoded evaluator | 25% | Data model, decoded inference/evaluator, reachability, root checks and two proof-checked regression statements authored; build not yet verified |
 | Parser and admission | 0% | Not implemented |
-| Complete DAG checker and soundness | 0% | Not implemented |
+| Complete DAG checker and soundness | 10% | Decoded evaluator scaffold exists; soundness theorem and build verification remain |
 | Energy Court runtime | 0% | Not implemented |
 | CI and cross-language verification | 0% | Not implemented |
 
 **CURIA-001 planning estimate: 18%.**  
-**CURIA-002 planning estimate: 8%.**
+**CURIA-002 planning estimate: 12%.**
 
 These estimates are not measured test results. No executable trusted path exists yet.
 
