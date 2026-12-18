@@ -28,6 +28,7 @@ Active work: CURIA-002 — Bounded Admission Core
 - [x] Decoded resolution inference and topological evaluator scaffold implemented.
 - [x] Decoded root reachability and empty-root checks implemented.
 - [x] Positive unit-conflict and negative missing-pivot Lean regression examples added.
+- [x] Reverse-orientation, duplicate-collapse, tautological-resolvent, nonempty-root, and unreachable-node Lean regression theorems authored.
 - [ ] Resolution soundness theorem proved.
 - [ ] Receipt binding/authentication profile specified and implemented.
 - [ ] Energy Court decision record implemented.
@@ -38,7 +39,7 @@ Active work: CURIA-002 — Bounded Admission Core
 
 The initial main branch contained only README.md and one initial commit. CURIA-001 added specifications and fixtures. CURIA-002 has now added a Lean project scaffold and formal data model on this feature branch.
 
-The first GitHub Actions run installed Lean 4.37.0 but stopped before compilation because `lake-manifest.json` was missing; the build and theorem checks did not execute. A minimal manifest has now been added. The next run must establish whether the Lean source compiles. The decoded evaluator's resource bounds and soundness theorem remain unverified; it is not an accepted trusted checker.
+The first GitHub Actions run installed Lean 4.37.0 but stopped before compilation because `lake-manifest.json` was missing. A minimal manifest was added, and the subsequent run for commit `c2175e3` completed successfully, establishing that the then-current Lean project compiled. Five additional regression theorems were authored afterward; CI for the latest source commit is queued, so those new declarations are not yet build-verified. The decoded evaluator's resource bounds and soundness theorem remain unverified; it is not an accepted trusted checker.
 
 ## Architecture
 
@@ -69,9 +70,9 @@ These are adjustable planning estimates, not measured test results or implementa
 | Verification contract | 85% | Draft aligned to wire spec; review pending |
 | Resolution-DAG v1 format | 75% | Canonical contract and schema drafted; freeze pending |
 | Shared fixtures | 55% | Seven fixtures present; more adversarial cases needed |
-| Lean project and decoded evaluator | 25% | Data model, decoded inference/evaluator, reachability, root checks and two regression theorem statements authored; build not yet verified |
+| Lean project and decoded evaluator | 30% | Base source compiled at `c2175e3`; five additional regression theorems authored on later commits, awaiting CI confirmation |
 | Parser and admission | 0% | Not implemented |
-| Complete DAG checker and soundness | 10% | Decoded evaluator scaffold exists; soundness theorem and build verification remain |
+| Complete DAG checker and soundness | 12% | Decoded evaluator scaffold and regression suite authored; soundness theorem remains unproved |
 | Energy Court runtime | 0% | Not implemented |
 | CI and cross-language verification | 0% | Not implemented |
 
@@ -82,8 +83,8 @@ These estimates are not measured test results. No executable trusted path exists
 
 ## Next actions
 
-1. Re-run CI with the Lake manifest and correct any Lean compilation/API errors.
-2. Define exact resolution semantics and a topological DAG evaluator.
-3. Prove evaluator soundness against the input CNF.
+1. Confirm CI for the expanded Lean regression suite.
+2. Define an explicit derivability relation for input clauses and resolution steps.
+3. Prove that every evaluated node is derivable from the input CNF, then derive unsatisfiability from an empty root.
 4. Add raw-byte parser/admission design and adversarial fixtures independently of Lean semantics.
 5. Add bounded accounting before receipt and checker integration.
