@@ -29,13 +29,14 @@ Energy Court decisions are **COMMIT**, **ABSTAIN**, and **OVERBUDGET**. They are
 - **GATTS** allocates computation; it does not determine truth.
 - **CAL** independently assures engineering and computational evidence.
 
-## Specification status
-
-The current CURIA-001 documents are drafts, not implemented guarantees:
+## CURIA-001 specifications and status
 
 - [Architecture](docs/architecture.md)
 - [Threat model](docs/threat-model.md)
 - [Verification contract](docs/verification-contract.md)
+- [Resolution-DAG v1 canonical wire contract](docs/resolution-dag-v1.md)
 - [Project state](state.md)
+- [Valid fixture](fixtures/resolution_dag/valid_unit_conflict.json)
+- [Forward-reference negative fixture](fixtures/resolution_dag/invalid_forward_dependency.json)
 
-No checker, parser, receipt integration, Lean soundness theorem, or CI assurance is claimed complete yet. See state.md for the implementation checklist.
+These documents are drafts, not implemented guarantees. No parser, checker, receipt integration, Lean soundness theorem, or CI assurance is claimed complete yet.
