@@ -16,6 +16,7 @@ Active work: CURIA-002 — Bounded Admission Core
 - [x] Five additional structural negative fixtures added.
 - [x] CURIA-002 Lean project scaffold added.
 - [x] Lean toolchain pinned to 4.37.0 to match RMC's declared toolchain.
+- [x] Minimal Lake manifest added after CI exposed the missing-manifest prerequisite.
 - [x] Initial decoded Resolution-DAG data model and partial structural predicates added.
 - [x] Formal-core scope and proof obligations documented.
 - [ ] Wire contract reviewed and formally frozen.
@@ -37,7 +38,7 @@ Active work: CURIA-002 — Bounded Admission Core
 
 The initial main branch contained only README.md and one initial commit. CURIA-001 added specifications and fixtures. CURIA-002 has now added a Lean project scaffold and formal data model on this feature branch.
 
-No Lean build or theorem-checking result has yet been observed. The decoded evaluator is a first executable semantic implementation, but its Lean compilation, resource bounds, and soundness theorem remain unverified. It is not yet an accepted trusted checker.
+The first GitHub Actions run installed Lean 4.37.0 but stopped before compilation because `lake-manifest.json` was missing; the build and theorem checks did not execute. A minimal manifest has now been added. The next run must establish whether the Lean source compiles. The decoded evaluator's resource bounds and soundness theorem remain unverified; it is not an accepted trusted checker.
 
 ## Architecture
 
@@ -68,7 +69,7 @@ These are adjustable planning estimates, not measured test results or implementa
 | Verification contract | 85% | Draft aligned to wire spec; review pending |
 | Resolution-DAG v1 format | 75% | Canonical contract and schema drafted; freeze pending |
 | Shared fixtures | 55% | Seven fixtures present; more adversarial cases needed |
-| Lean project and decoded evaluator | 25% | Data model, decoded inference/evaluator, reachability, root checks and two proof-checked regression statements authored; build not yet verified |
+| Lean project and decoded evaluator | 25% | Data model, decoded inference/evaluator, reachability, root checks and two regression theorem statements authored; build not yet verified |
 | Parser and admission | 0% | Not implemented |
 | Complete DAG checker and soundness | 10% | Decoded evaluator scaffold exists; soundness theorem and build verification remain |
 | Energy Court runtime | 0% | Not implemented |
@@ -81,7 +82,7 @@ These estimates are not measured test results. No executable trusted path exists
 
 ## Next actions
 
-1. Compile the pinned Lean project and correct any toolchain/API errors.
+1. Re-run CI with the Lake manifest and correct any Lean compilation/API errors.
 2. Define exact resolution semantics and a topological DAG evaluator.
 3. Prove evaluator soundness against the input CNF.
 4. Add raw-byte parser/admission design and adversarial fixtures independently of Lean semantics.
