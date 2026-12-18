@@ -228,4 +228,63 @@ theorem missingPivotExampleRejected :
     checkDecoded missingPivotExample = false := by
   decide
 
+
+/-! ## Additional resolution-rule regression examples -/
+
+/-- The reverse parent orientation is accepted by the resolution rule. -/
+theorem oppositeOrientationAccepted :
+    resolveClause? 0
+      [{ variable := 0, positive := false }]
+      [{ variable := 0, positive := true }] = some [] := by
+  decide
+
+/-- Duplicate non-pivot literals from both parents collapse in the union. -/
+theorem duplicateResolventLiteralCollapsed :
+    resolveClause? 0
+      [{ variable := 0, positive := true }, { variable := 1, positive := true }]
+      [{ variable := 0, positive := false }, { variable := 1, positive := true }] =
+        some [{ variable := 1, positive := true }] := by
+  decide
+
+/-- A resolvent containing complementary non-pivot literals is rejected. -/
+theorem tautologicalResolventRejected :
+    resolveClause? 0
+      [{ variable := 0, positive := true }, { variable := 1, positive := true }]
+      [{ variable := 0, positive := false }, { variable := 1, positive := false }] =
+        none := by
+  decide
+
+def nonemptyRootExample : Certificate where
+  variables := 2
+  clauses := [
+    [{ variable := 0, positive := true }, { variable := 1, positive := true }],
+    [{ variable := 0, positive := false }]
+  ]
+  nodes := [.input 0, .input 1, .resolve 0 1 0]
+  root := 2
+
+/-- A correctly formed but nonempty final resolvent is not a refutation. -/
+theorem nonemptyRootRejected :
+    checkDecoded nonemptyRootExample = false := by
+  decide
+
+def unreachableNodeExample : Certificate where
+  variables := 1
+  clauses := [
+    [{ variable := 0, positive := true }],
+    [{ variable := 0, positive := false }]
+  ]
+  nodes := [
+    .input 0,
+    .input 1,
+    .resolve 0 1 0,
+    .input 0
+  ]
+  root := 3
+
+/-- A final empty input clause cannot hide an earlier unreachable node. -/
+theorem unreachableNodeRejected :
+    checkDecoded unreachableNodeExample = false := by
+  decide
+
 end Curia.Resolution
