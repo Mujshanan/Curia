@@ -37,6 +37,7 @@ Energy Court decisions are **COMMIT**, **ABSTAIN**, and **OVERBUDGET**. They are
 - [Resolution-DAG v1 canonical wire contract](docs/resolution-dag-v1.md)
 - [Resolution-DAG v1 JSON Schema](schemas/resolution-dag-v1.schema.json)
 - [Project state](state.md)
+- [CURIA-002 formal-core plan](docs/formal-core-plan.md)
 - [Fixture directory](fixtures/resolution_dag/)
 
-These documents are drafts, not implemented guarantees. No parser, checker, receipt integration, Lean soundness theorem, or CI assurance is claimed complete yet.
+These documents are drafts, not implemented guarantees. CURIA-002 now adds a pinned Lean 4.37.0 project and an initial decoded certificate model; it is not yet a checker. No raw-byte parser, complete semantic checker, receipt integration, soundness theorem, or CI assurance is claimed complete.
