@@ -357,4 +357,19 @@ theorem unitConflictExampleDerivesEmpty :
     Derives.input (by decide)
   exact Derives.resolve hpos hneg (by decide)
 
+/-- The concrete unit-conflict input CNF is propositionally unsatisfiable. -/
+theorem unitConflictExampleUnsatisfiable :
+    ∀ valuation : Valuation,
+      CNF.eval valuation unitConflictExample.clauses = false := by
+  intro valuation
+  cases h : valuation 0 <;>
+    simp [unitConflictExample, CNF.eval, Clause.eval, Literal.eval, h]
+
+/-- The concrete empty-clause derivation agrees with the unsatisfiability result. -/
+theorem unitConflictDerivationAndSemantics :
+    Derives unitConflictExample.clauses [] ∧
+    (∀ valuation : Valuation,
+      CNF.eval valuation unitConflictExample.clauses = false) :=
+  ⟨unitConflictExampleDerivesEmpty, unitConflictExampleUnsatisfiable⟩
+
 end Curia.Resolution
