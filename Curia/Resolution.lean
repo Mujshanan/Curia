@@ -14,7 +14,7 @@ namespace Curia.Resolution
 structure Literal where
   variable : Nat
   positive : Bool
-  deriving DecidableEq, Repr
+  deriving BEq, DecidableEq, Repr
 
 /-- Clauses are represented as lists; v1 admission requires canonical order. -/
 abbrev Clause := List Literal
@@ -149,7 +149,7 @@ def dependencyClosureFuel (nodes : List Node) : Nat → List Nat → List Nat �
 
 /-- All node indices are in the root's backward dependency closure. -/
 def allNodesReachable (cert : Certificate) : Bool :=
-  let seen := dependencyClosureFuel cert.nodes (cert.nodes.length + 1)
+  let seen := dependencyClosureFuel cert.nodes (2 * cert.nodes.length + 1)
     [cert.root] []
   (List.range cert.nodes.length).all seen.contains
 
