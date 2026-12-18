@@ -41,7 +41,7 @@ Active work: CURIA-002 — Bounded Admission Core
 
 The initial main branch contained only README.md and one initial commit. CURIA-001 added specifications and fixtures. CURIA-002 has now added a Lean project scaffold and formal data model on this feature branch.
 
-The first GitHub Actions run stopped before compilation because `lake-manifest.json` was missing. After adding the minimal manifest, CI passed at `c2175e3`; the expanded seven-case regression suite also passed at `077b1c3` under Lean 4.37.0. A subsequent commit adds the `Derives` provenance relation and a generic resolution-step closure lemma; that commit's CI result is pending. Neither the provenance relation nor the evaluator currently establishes semantic resolution soundness, deployment resource bounds, or a trusted end-to-end checker.
+The first GitHub Actions run stopped before compilation because `lake-manifest.json` was missing. After adding the minimal manifest, CI passed at `c2175e3`; the expanded seven-case regression suite also passed at `077b1c3` under Lean 4.37.0. The `Derives` provenance relation and generic resolution-step closure lemma were added at `eaf7896`; CI passed at `282a465`, which includes that Lean source. A later documentation-only commit reordered the proof gates. Neither the provenance relation nor the evaluator currently establishes semantic resolution soundness, deployment resource bounds, or a trusted end-to-end checker.
 
 ## Architecture
 
@@ -72,7 +72,7 @@ These are adjustable planning estimates, not measured test results or implementa
 | Verification contract | 85% | Draft aligned to wire spec; review pending |
 | Resolution-DAG v1 format | 75% | Canonical contract and schema drafted; freeze pending |
 | Shared fixtures | 55% | Seven fixtures present; more adversarial cases needed |
-| Lean project and decoded evaluator | 35% | Expanded seven-case regression suite compiled at `077b1c3`; explicit derivability relation added afterward, awaiting CI |
+| Lean project and decoded evaluator | 38% | Expanded seven-case regression suite compiled at `077b1c3`; explicit derivability relation and closure lemma compiled at `282a465` |
 | Parser and admission | 0% | Not implemented |
 | Complete DAG checker and soundness | 15% | Decoded evaluator, expanded regression suite, and provenance relation; evaluated-node derivability and semantic soundness remain open |
 | Energy Court runtime | 0% | Not implemented |
@@ -85,8 +85,7 @@ These estimates are not measured test results. No executable trusted path exists
 
 ## Next actions
 
-1. Confirm CI for the new `Derives` relation and closure lemma.
-2. Prove every evaluated node is derivable from the input CNF.
-3. Prove semantic resolution soundness and derive unsatisfiability from an empty root.
-4. Add raw-byte parser/admission design and adversarial fixtures independently of Lean semantics.
-5. Add bounded accounting before receipt and checker integration.
+1. Prove every evaluated node is derivable from the input CNF.
+2. Prove semantic resolution soundness and derive unsatisfiability from an empty root.
+3. Add raw-byte parser/admission design and adversarial fixtures independently of Lean semantics.
+4. Add bounded accounting before receipt and checker integration.
