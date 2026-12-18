@@ -1,0 +1,22 @@
+name: Lean build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - feat/curia-001-trusted-resolution-court
+
+permissions:
+  contents: read
+
+jobs:
+  lean-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain and build
+        uses: leanprover/lean-action@v1
+        with:
+          build: true
