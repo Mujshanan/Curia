@@ -30,12 +30,11 @@ The partial predicate remains available for specification-level use. The executa
 
 1. **Evaluator verification:** expanded regression suite compiles under Lean 4.37.0; continue checking the decoded evaluator against the wire contract.
 2. **Derivation provenance:** `Derives` now captures input leaves and exact v1 resolution steps. Prove by induction over the ordered node list that every evaluated node has a derivation from the embedded CNF.
-3. **Semantic soundness:** prove each resolution step preserves satisfiability/entailment, then conclude that an accepted empty root makes the input CNF unsatisfiable. The current provenance relation alone does not establish this.
-4. **Resource accounting:** specify a raw-byte parser boundary, duplicate-key
-   rejection, exact JCS-byte equality, and independently computed multidimensional
-   resource accounting. Lean's decoded model does not prove those properties.
-6. **Runtime correspondence:** connect the executable checker to the formal
-   semantics through differential fixtures and a reviewed refinement argument.
+3. **Evaluated-node provenance:** prove by induction over the ordered node list that every evaluated node has a derivation from the embedded CNF.
+4. **Semantic soundness:** prove each resolution step preserves satisfiability/entailment, then conclude that an accepted empty root makes the input CNF unsatisfiable. The current provenance relation alone does not establish this.
+5. **Resource accounting:** establish explicit bounds for evaluator operations; the current fuel-bounded closure traversal is not a complete deployment resource policy.
+6. **Admission separation:** specify a raw-byte parser boundary, duplicate-key rejection, exact JCS-byte equality, and independently computed multidimensional resource accounting. Lean's decoded model does not prove those properties.
+7. **Runtime correspondence:** connect the executable checker to the formal semantics through differential fixtures and a reviewed refinement argument.
 
 ## Security boundary
 
