@@ -40,4 +40,4 @@ Energy Court decisions are **COMMIT**, **ABSTAIN**, and **OVERBUDGET**. They are
 - [CURIA-002 formal-core plan](docs/formal-core-plan.md)
 - [Fixture directory](fixtures/resolution_dag/)
 
-These documents are drafts, not implemented guarantees. CURIA-002 now adds a pinned Lean 4.37.0 project and an initial decoded certificate model; it is not yet a checker. No raw-byte parser, complete semantic checker, receipt integration, soundness theorem, or CI assurance is claimed complete.
+These documents are drafts, not implemented guarantees. CURIA-002 now adds a pinned Lean 4.37.0 project, a decoded resolution evaluator with root/reachability checks, and small regression theorems. Compilation and soundness remain unverified; this is not yet an accepted trusted checker. No raw-byte parser, complete semantic checker, receipt integration, soundness theorem, or CI assurance is claimed complete.
