@@ -197,4 +197,35 @@ def decodedShapeValid (cert : Certificate) : Prop :=
     inputReferenceValid cert.clauses node ∧
     pivotInRange cert.variables node)
 
+
+/-! ## Executable regression examples -/
+
+def unitConflictExample : Certificate where
+  variables := 1
+  clauses := [
+    [{ variable := 0, positive := true }],
+    [{ variable := 0, positive := false }]
+  ]
+  nodes := [.input 0, .input 1, .resolve 0 1 0]
+  root := 2
+
+/-- The basic unit-conflict refutation is accepted by the decoded checker. -/
+theorem unitConflictExampleAccepted :
+    checkDecoded unitConflictExample = true := by
+  decide
+
+def missingPivotExample : Certificate where
+  variables := 1
+  clauses := [
+    [{ variable := 0, positive := true }],
+    [{ variable := 0, positive := true }]
+  ]
+  nodes := [.input 0, .input 1, .resolve 0 1 0]
+  root := 2
+
+/-- Two same-polarity parents cannot resolve on the selected pivot. -/
+theorem missingPivotExampleRejected :
+    checkDecoded missingPivotExample = false := by
+  decide
+
 end Curia.Resolution
