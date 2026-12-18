@@ -14,7 +14,7 @@ This document resolves the wire-level ambiguities between the RMC-PRA-004 schema
 3. The canonical representation is JSON Canonicalization Scheme (JCS), RFC 8785, applied to the parsed JSON value.
 4. An accepted wire input MUST already equal its JCS byte representation. Curia MUST reject noncanonical input rather than silently normalize it before digesting.
 5. The canonical certificate digest is computed over the exact accepted JCS UTF-8 bytes using the digest algorithm selected by the Curia policy. The algorithm identifier is part of the policy and decision record; this document does not assert cryptographic security.
-6. Object keys are exactly those in the schema below. Unknown keys are rejected at every object level.
+6. Object keys are exactly those in the schema. Unknown keys are rejected at every object level.
 7. Array order is semantically significant except that clause literals are required to be sorted as specified below.
 
 JCS canonicalization does not replace semantic validation. In particular, it does not sort arrays, reject duplicate array entries, or establish graph validity.
@@ -107,7 +107,7 @@ The format's semantic bounds do not replace deployment resource policy. Before p
 
 The parser and structural admission pass MUST themselves be bounded. A limit discovered only after an unbounded allocation or traversal does not satisfy this contract.
 
-The initial schema's `variables <= 1,000,000` is a format ceiling, not a promise that every deployment accepts a certificate at that size. Policy may impose stricter limits.
+The initial schema's `variables <= 1,000,000` is a format ceiling, not a promise that every deployment accepts a certificate at that size. Policy may impose stricter limits. The companion [JSON Schema](../schemas/resolution-dag-v1.schema.json) checks local shape and coarse ceilings; it cannot express the cross-field semantic requirements above and is not the trusted checker.
 
 ## 8. Admission and checking separation
 
@@ -128,8 +128,13 @@ An over-budget result MUST be returned before the resolution checker is invoked.
 
 - `valid_unit_conflict.json` is a valid refutation: input clauses `[1]` and `[-1]`, resolved on zero-based pivot 0, yielding the empty root.
 - `invalid_forward_dependency.json` is invalid because node 0 refers to nodes 1 and 1, which are not strictly earlier.
+- `invalid_bad_pivot.json` uses pivot 1 with only one declared variable.
+- `invalid_nonempty_root.json` derives `[2]`, not the empty clause.
+- `invalid_unreachable_node.json` includes a node outside the root's dependency closure.
+- `invalid_duplicate_literal.json` repeats a literal in an input clause.
+- `invalid_literal_out_of_range.json` uses literal 2 when only one variable is declared.
 
-These fixtures are compatibility vectors, not a complete conformance suite. Additional adversarial fixtures are required for canonical JSON, duplicate keys, bad literals, bad pivots, incorrect resolvents, tautological derived clauses, unreachable nodes, byte limits, and budget boundaries.
+These fixtures are compatibility vectors, not a complete conformance suite. Additional adversarial fixtures are required for canonical JSON, duplicate keys, missing pivot polarities, tautological derived clauses, raw-byte limits, and budget boundaries.
 
 ## 10. Compatibility and versioning
 
