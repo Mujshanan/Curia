@@ -10,8 +10,10 @@ Milestone: CURIA-001 — Trusted Resolution-DAG Court
 - [x] Initial architecture boundary documented.
 - [x] CURIA-001 threat model drafted.
 - [x] CURIA-001 verification contract drafted.
-- [ ] Canonical Resolution-DAG v1 wire format frozen.
-- [ ] Shared RMC/Curia fixtures imported and reviewed.
+- [x] Resolution-DAG v1 canonical wire contract drafted.
+- [x] RMC-PRA-004 valid and forward-reference fixtures imported.
+- [ ] Wire contract reviewed and formally frozen.
+- [ ] Full adversarial fixture suite added.
 - [ ] Raw-byte-bounded parser implemented.
 - [ ] Independent canonical admission and cost accounting implemented.
 - [ ] Receipt binding/authentication profile specified and implemented.
@@ -46,12 +48,16 @@ At the start of this milestone, main contained only README.md and one initial co
 
 ## Progress accounting
 
-This milestone is specification-first. No implementation percentage is claimed until work items have objective acceptance criteria and evidence. Draft documents are not implementation completion.
+Percentages below are estimates of milestone scope, not measured runtime or test completion. Specification work must not be mistaken for implementation.
+
+- Wire-format specification: drafted; pending review/freeze.
+- Shared fixtures: two imported; broader adversarial suite pending.
+- Parser/checker/proofs: not started.
+- Energy Court runtime integration: not started.
 
 ## Next actions
 
-1. Review threat model and verification contract.
-2. Freeze the wire schema and canonical byte rules.
-3. Import and reconcile RMC-PRA-004 fixtures.
-4. Implement bounded parser/admission before the checker.
-5. Formalize and prove resolution soundness.
+1. Review and freeze Resolution-DAG v1.
+2. Add adversarial fixtures for canonicalization, inference, reachability, and resource boundaries.
+3. Implement raw-byte-bounded parsing and admission before the checker.
+4. Formalize and prove resolution soundness.
