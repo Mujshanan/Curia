@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-18  
 Branch: feat/curia-001-trusted-resolution-court  
-Milestone: CURIA-001 — Trusted Resolution-DAG Court
+Active work: CURIA-002 — Bounded Admission Core
 
 ## Current status
 
@@ -14,22 +14,29 @@ Milestone: CURIA-001 — Trusted Resolution-DAG Court
 - [x] Curia-owned JSON Schema added.
 - [x] Two RMC-PRA-004 compatibility fixtures imported.
 - [x] Five additional structural negative fixtures added.
+- [x] CURIA-002 Lean project scaffold added.
+- [x] Lean toolchain pinned to 4.37.0 to match RMC's declared toolchain.
+- [x] Initial decoded Resolution-DAG data model and partial structural predicates added.
+- [x] Formal-core scope and proof obligations documented.
 - [ ] Wire contract reviewed and formally frozen.
 - [ ] Duplicate-key and noncanonical-byte raw fixtures added.
 - [ ] Missing-pivot and tautological-derived-clause fixtures added.
 - [ ] Resource-boundary fixture suite added.
 - [ ] Raw-byte-bounded parser implemented.
 - [ ] Independent canonical admission and cost accounting implemented.
-- [ ] Receipt binding/authentication profile specified and implemented.
-- [ ] Fuel-bounded Lean resolution checker implemented.
+- [ ] Exact resolution inference and DAG evaluator implemented.
+- [ ] Root reachability and empty-root validation implemented.
 - [ ] Resolution soundness theorem proved.
+- [ ] Receipt binding/authentication profile specified and implemented.
 - [ ] Energy Court decision record implemented.
 - [ ] Adversarial and differential tests passing.
 - [ ] CI and release controls established.
 
 ## Verified baseline
 
-At the start of this milestone, main contained only README.md and one initial commit. No implementation, Lean project configuration, CI workflow, or pull requests were present.
+The initial main branch contained only README.md and one initial commit. CURIA-001 added specifications and fixtures. CURIA-002 has now added a Lean project scaffold and formal data model on this feature branch.
+
+No Lean build or theorem-checking result has yet been observed. The Lean source is an implementation scaffold, not an accepted checker.
 
 ## Architecture
 
@@ -60,16 +67,21 @@ These are adjustable planning estimates, not measured test results or implementa
 | Verification contract | 85% | Draft aligned to wire spec; review pending |
 | Resolution-DAG v1 format | 75% | Canonical contract and schema drafted; freeze pending |
 | Shared fixtures | 55% | Seven fixtures present; more adversarial cases needed |
+| Lean project and decoded model | 10% | Project scaffold and partial predicates committed; build not yet verified |
 | Parser and admission | 0% | Not implemented |
+| Complete DAG checker and soundness | 0% | Not implemented |
 | Energy Court runtime | 0% | Not implemented |
-| Lean checker and soundness | 0% | Not implemented |
 | CI and cross-language verification | 0% | Not implemented |
 
-**Overall CURIA-001 implementation estimate: 18%.** This is a planning estimate reflecting specification and fixture preparation; no executable trusted path exists yet.
+**CURIA-001 planning estimate: 18%.**  
+**CURIA-002 planning estimate: 8%.**
+
+These estimates are not measured test results. No executable trusted path exists yet.
 
 ## Next actions
 
-1. Review and freeze Resolution-DAG v1.
-2. Add raw-byte, canonicalization, and semantic adversarial fixtures.
-3. Implement raw-byte-bounded parsing and admission before the checker.
-4. Formalize and prove resolution soundness.
+1. Compile the pinned Lean project and correct any toolchain/API errors.
+2. Define exact resolution semantics and a topological DAG evaluator.
+3. Prove evaluator soundness against the input CNF.
+4. Add raw-byte parser/admission design and adversarial fixtures independently of Lean semantics.
+5. Add bounded accounting before receipt and checker integration.
