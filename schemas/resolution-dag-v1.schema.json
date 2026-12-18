@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://curia.example/spec/resolution-dag-v1.schema.json",
+  "$id": "urn:curia:spec:resolution-dag-v1",
   "title": "Curia Resolution DAG certificate v1",
   "type": "object",
   "additionalProperties": false,
