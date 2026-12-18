@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://curia.example/spec/resolution-dag-v1.schema.json",
+  "title": "Curia Resolution DAG certificate v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "variables", "clauses", "nodes", "root"],
+  "properties": {
+    "schema": {"const": "resolution-dag/v1"},
+    "variables": {"type": "integer", "minimum": 0, "maximum": 1000000},
+    "clauses": {
+      "type": "array",
+      "maxItems": 1000000,
+      "items": {
+        "type": "array",
+        "maxItems": 1000000,
+        "items": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000,
+          "not": {"const": 0}
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000000,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "clause_index"],
+            "properties": {
+              "kind": {"const": "input"},
+              "clause_index": {"type": "integer", "minimum": 0, "maximum": 999999}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "left", "right", "pivot"],
+            "properties": {
+              "kind": {"const": "resolve"},
+              "left": {"type": "integer", "minimum": 0, "maximum": 999998},
+              "right": {"type": "integer", "minimum": 0, "maximum": 999998},
+              "pivot": {"type": "integer", "minimum": 0, "maximum": 999999}
+            }
+          }
+        ]
+      }
+    },
+    "root": {"type": "integer", "minimum": 0, "maximum": 999999}
+  },
+  "$comment": "This schema enforces local JSON shape and coarse format ceilings only. Curia must additionally enforce JCS byte equality, duplicate-key rejection, literal magnitude <= variables, strictly sorted unique clause literals, in-range cross-references, strict earlier-parent ordering, pivot < variables, exact resolution semantics, non-tautological derived clauses, root = nodes.length - 1, empty root, and full root reachability. Deployment limits must be stricter where policy requires."
+}
