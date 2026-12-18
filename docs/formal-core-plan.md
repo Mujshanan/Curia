@@ -24,21 +24,13 @@ only when a concrete theorem or library need justifies pinning it.
   backward parent references, input-clause references, and pivot range;
 - an explicitly partial decoded-shape predicate.
 
-The predicate is deliberately not named a complete checker. It does not yet
-validate pivot polarity, exact resolvents, derived tautologies, empty root,
-or graph reachability.
+The initial partial predicate remains available for specification-level use. The module now also contains an executable decoded-data path: canonical set union, pivot orientation checks, tautological-resolvent rejection, topological node evaluation, backward dependency closure, root-final/empty-root checks, and two small regression theorems (unit-conflict accepted; same-polarity pivot parents rejected). These are authored Lean declarations, not yet confirmed by a Lean build.
 
 ## Required proof sequence
 
-1. **Resolution semantics:** define exact pivot-complement conditions and
-   canonical resolvent construction.
-2. **DAG evaluation:** evaluate nodes in topological order, rejecting invalid
-   references and invalid inferences.
-3. **Root and closure:** require the final node to derive the empty clause
-   and establish that every node is reachable from it.
-4. **Soundness:** prove by induction over the ordered node list that every
-   accepted node denotes a clause derivable from the embedded input CNF.
-   Conclude that an accepted empty root makes the CNF unsatisfiable.
+1. **Review and compile:** verify the decoded evaluator against Lean 4.37.0 and the wire contract; add adversarial examples for both pivot orientations, duplicate collapse, and tautological resolvents.
+2. **Soundness:** define the derivability relation and prove by induction over the ordered node list that every evaluated node denotes a clause derivable from the embedded input CNF. Conclude that an accepted empty root makes the CNF unsatisfiable.
+3. **Resource accounting:** prove or establish explicit bounds for evaluator operations; the current fuel-bounded closure traversal is not a complete deployment resource policy.
 5. **Admission separation:** specify a raw-byte parser boundary, duplicate-key
    rejection, exact JCS-byte equality, and independently computed multidimensional
    resource accounting. Lean's decoded model does not prove those properties.
