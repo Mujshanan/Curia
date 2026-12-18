@@ -5,8 +5,8 @@
   "nodes": [
     {"kind": "input", "clause_index": 0},
     {"kind": "input", "clause_index": 1},
-    {"kind": "resolve", "left": 0, "right": 1, "pivot": 0},
-    {"kind": "input", "clause_index": 0}
+    {"kind": "input", "clause_index": 0},
+    {"kind": "resolve", "left": 0, "right": 1, "pivot": 0}
   ],
-  "root": 2
+  "root": 3
 }
